@@ -1,4 +1,5 @@
 import type { Person, WorkItem } from "../types/assignment";
+import { useDroppable } from "@dnd-kit/core";
 import type { KanbanColumnDefinition } from "./kanbanConfig";
 import { WorkCard } from "./WorkCard";
 
@@ -16,11 +17,17 @@ export function KanbanColumn({
   today,
 }: KanbanColumnProps) {
   const { label, description, icon: Icon, color, pill, accent } = column;
+  const { isOver, setNodeRef } = useDroppable({ id: column.status });
 
   return (
     <section
       aria-label={`${label}: ${items.length} jobs`}
-      className="min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm shadow-slate-900/[0.02]"
+      className={`min-w-0 overflow-hidden rounded-xl border bg-white shadow-sm shadow-slate-900/[0.02] transition-colors ${
+        isOver
+          ? "border-blue-400 ring-2 ring-blue-100"
+          : "border-slate-200"
+      }`}
+      ref={setNodeRef}
     >
       <div className={`h-1 ${accent}`} />
       <div className="flex h-[60px] items-center justify-between border-b border-slate-100 px-3">

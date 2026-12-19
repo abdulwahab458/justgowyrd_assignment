@@ -1,4 +1,6 @@
 import { CalendarDays, CircleAlert, Tag } from "lucide-react";
+import { GripVertical } from "lucide-react";
+import { useDraggable } from "@dnd-kit/core";
 import type { Person, WorkItem } from "../types/assignment";
 import { OwnerAvatars } from "./OwnerAvatars";
 import { PriorityBadge } from "./PriorityBadge";
@@ -19,12 +21,82 @@ function formatDueDate(value: string): string {
 }
 
 export function WorkCard({ item, peopleByInitials, today }: WorkCardProps) {
+  const {
+    attributes,
+    listeners,
+    setActivatorNodeRef,
+    setNodeRef,
+    isDragging,
+  } = useDraggable({ id: item.id });
   const overdue = isOverdue(item, today);
   const daysOverdue = getDaysOverdue(item, today);
 
   return (
-    <article className="group cursor-default rounded-lg border border-slate-200 bg-white p-3 shadow-sm shadow-slate-900/[0.025] transition duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md hover:shadow-slate-900/[0.07]">
-      <div className="mb-2 flex items-center justify-between gap-2">
+    <article
+      className={`group relative cursor-default rounded-lg border border-slate-200 bg-white p-3 shadow-sm shadow-slate-900/[0.025] transition duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md hover:shadow-slate-900/[0.07] ${
+        isDragging ? "opacity-0" : ""
+      }`}
+      ref={setNodeRef}
+    >
+      <button
+        aria-label={`Drag ${item.title}`}
+        className="absolute right-2 top-2 flex h-6 w-6 cursor-grab touch-none items-center justify-center rounded text-slate-300 opacity-0 transition hover:bg-slate-100 hover:text-slate-600 focus:opacity-100 group-hover:opacity-100 active:cursor-grabbing"
+        ref={setActivatorNodeRef}
+        type="button"
+        {...attributes}
+        {...listeners}
+      >
+        <GripVertical aria-hidden="true" size={14} />
+      </button>
+      <WorkCardContent
+        item={item}
+        peopleByInitials={peopleByInitials}
+        today={today}
+        daysOverdue={daysOverdue}
+        overdue={overdue}
+      />
+    </article>
+  );
+}
+
+export function WorkCardPreview({
+  item,
+  peopleByInitials,
+  today,
+}: WorkCardProps) {
+  const overdue = isOverdue(item, today);
+  const daysOverdue = getDaysOverdue(item, today);
+
+  return (
+    <article
+      aria-hidden="true"
+      className="w-[232px] rotate-1 cursor-grabbing rounded-lg border border-blue-300 bg-white p-3 shadow-xl shadow-slate-900/20"
+    >
+      <WorkCardContent
+        item={item}
+        peopleByInitials={peopleByInitials}
+        today={today}
+        daysOverdue={daysOverdue}
+        overdue={overdue}
+      />
+    </article>
+  );
+}
+
+interface WorkCardContentProps extends WorkCardProps {
+  overdue: boolean;
+  daysOverdue: number;
+}
+
+function WorkCardContent({
+  item,
+  peopleByInitials,
+  overdue,
+  daysOverdue,
+}: WorkCardContentProps) {
+  return (
+    <>
+      <div className="mb-2 flex items-center justify-between gap-2 pr-6">
         <span className="font-mono text-[9px] font-medium tracking-wide text-slate-400">
           {item.id}
         </span>
@@ -70,6 +142,6 @@ export function WorkCard({ item, peopleByInitials, today }: WorkCardProps) {
           )}
         </div>
       </div>
-    </article>
+    </>
   );
 }

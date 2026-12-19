@@ -5,16 +5,17 @@ import { KanbanBoard } from "./components/KanbanBoard";
 import { Sidebar } from "./components/Sidebar";
 import { SummaryCard } from "./components/SummaryCard";
 import { peopleAndClients, workItems } from "./data/assignmentData";
-import type { WorkCategory } from "./types/assignment";
+import type { WorkCategory, WorkItem, WorkStatus } from "./types/assignment";
 import { filterWorkItems } from "./utils/filterWorkItems";
 import { isOverdue } from "./utils/workItemSorting";
+import { moveWorkItemToStatus } from "./utils/workItemState";
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [category, setCategory] = useState<WorkCategory>("all");
   const [client, setClient] = useState("all");
   const [search, setSearch] = useState("");
-  const items = workItems.items;
+  const [items, setItems] = useState<WorkItem[]>(() => workItems.items);
   const filteredItems = useMemo(
     () =>
       filterWorkItems(
@@ -40,6 +41,11 @@ export default function App() {
     "en",
     { month: "short", day: "numeric", year: "numeric" },
   );
+  const handleStatusChange = (itemId: string, status: WorkStatus) => {
+    setItems((currentItems) =>
+      moveWorkItemToStatus(currentItems, itemId, status),
+    );
+  };
 
   return (
     <div className="min-h-screen bg-[#f7f8fa] text-slate-900">
@@ -131,6 +137,7 @@ export default function App() {
               items={filteredItems}
               people={peopleAndClients.people}
               today={workItems.today}
+              onStatusChange={handleStatusChange}
             />
           </section>
         </div>
