@@ -7,6 +7,8 @@ export type WorkStatus =
 
 export type Priority = "low" | "normal" | "high" | "urgent";
 
+export type WorkCategory = "all" | "shoots" | "post" | "deliveries";
+
 export interface Person {
   initials: string;
   name: string;

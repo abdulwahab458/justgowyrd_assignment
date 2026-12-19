@@ -3,9 +3,16 @@ import { Bell, ChevronDown, Menu, Search, Sun } from "lucide-react";
 interface DashboardHeaderProps {
   onMenuClick: () => void;
   team: { initials: string; name: string; role: string }[];
+  searchValue: string;
+  onSearchChange: (search: string) => void;
 }
 
-export function DashboardHeader({ onMenuClick, team }: DashboardHeaderProps) {
+export function DashboardHeader({
+  onMenuClick,
+  team,
+  searchValue,
+  onSearchChange,
+}: DashboardHeaderProps) {
   const profile = team[0];
 
   return (
@@ -46,8 +53,10 @@ export function DashboardHeader({ onMenuClick, team }: DashboardHeaderProps) {
           <input
             aria-label="Search all work"
             className="h-9 w-full rounded-lg border border-slate-200 bg-slate-50 pl-9 pr-3 text-xs text-slate-700 outline-none placeholder:text-slate-400 focus:border-slate-400 focus:bg-white"
+            onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search anything..."
             type="search"
+            value={searchValue}
           />
           <kbd className="absolute right-2.5 top-1/2 hidden -translate-y-1/2 rounded border border-slate-200 bg-white px-1 py-0.5 text-[9px] text-slate-400 xl:inline">
             /

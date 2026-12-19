@@ -1,11 +1,41 @@
-import { ChevronDown, LayoutGrid, List, Search, SlidersHorizontal, X } from "lucide-react";
+import {
+  ChevronDown,
+  LayoutGrid,
+  List,
+  Search,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
+import type { WorkCategory } from "../types/assignment";
+import {
+  parseWorkCategory,
+  WORK_CATEGORY_OPTIONS,
+} from "../utils/workCategories";
 
 interface FilterToolbarProps {
-  categories: string[];
   clients: string[];
+  category: WorkCategory;
+  client: string;
+  search: string;
+  onCategoryChange: (category: WorkCategory) => void;
+  onClientChange: (client: string) => void;
+  onSearchChange: (search: string) => void;
+  onClear: () => void;
 }
 
-export function FilterToolbar({ categories, clients }: FilterToolbarProps) {
+export function FilterToolbar({
+  clients,
+  category,
+  client,
+  search,
+  onCategoryChange,
+  onClientChange,
+  onSearchChange,
+  onClear,
+}: FilterToolbarProps) {
+  const hasActiveFilters =
+    category !== "all" || client !== "all" || search.length > 0;
+
   return (
     <div className="flex flex-col gap-3 rounded-xl border border-slate-200 bg-white p-3 shadow-sm shadow-slate-900/[0.02] lg:flex-row lg:items-center lg:justify-between">
       <div className="flex items-center gap-1">
@@ -37,12 +67,14 @@ export function FilterToolbar({ categories, clients }: FilterToolbarProps) {
           <select
             aria-label="Filter by category"
             className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-3 pr-8 text-xs text-slate-600 outline-none hover:bg-slate-50 focus:border-slate-400 sm:w-[155px]"
-            defaultValue=""
+            onChange={(event) =>
+              onCategoryChange(parseWorkCategory(event.target.value))
+            }
+            value={category}
           >
-            <option value="">All categories</option>
-            {categories.map((category) => (
-              <option key={category} value={category}>
-                {category}
+            {WORK_CATEGORY_OPTIONS.map((option) => (
+              <option key={option.value} value={option.value}>
+                {option.label}
               </option>
             ))}
           </select>
@@ -57,9 +89,10 @@ export function FilterToolbar({ categories, clients }: FilterToolbarProps) {
           <select
             aria-label="Filter by client"
             className="h-9 w-full appearance-none rounded-lg border border-slate-200 bg-white pl-3 pr-8 text-xs text-slate-600 outline-none hover:bg-slate-50 focus:border-slate-400 sm:w-[155px]"
-            defaultValue=""
+            onChange={(event) => onClientChange(event.target.value)}
+            value={client}
           >
-            <option value="">All clients</option>
+            <option value="all">All clients</option>
             {clients.map((client) => (
               <option key={client} value={client}>
                 {client}
@@ -82,12 +115,16 @@ export function FilterToolbar({ categories, clients }: FilterToolbarProps) {
           <input
             aria-label="Search jobs"
             className="h-9 w-full rounded-lg border border-slate-200 bg-white pl-8 pr-3 text-xs outline-none placeholder:text-slate-400 focus:border-slate-400"
+            onChange={(event) => onSearchChange(event.target.value)}
             placeholder="Search jobs..."
             type="search"
+            value={search}
           />
         </label>
         <button
-          className="flex h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+          className="flex h-9 items-center gap-1.5 rounded-lg px-2 text-xs font-medium text-slate-500 hover:bg-slate-100 hover:text-slate-800 disabled:cursor-not-allowed disabled:opacity-40"
+          disabled={!hasActiveFilters}
+          onClick={onClear}
           type="button"
         >
           <X size={14} />

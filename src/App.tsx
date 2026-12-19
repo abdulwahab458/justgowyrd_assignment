@@ -1,22 +1,41 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { DashboardHeader } from "./components/DashboardHeader";
 import { FilterToolbar } from "./components/FilterToolbar";
 import { KanbanBoard } from "./components/KanbanBoard";
 import { Sidebar } from "./components/Sidebar";
 import { SummaryCard } from "./components/SummaryCard";
 import { peopleAndClients, workItems } from "./data/assignmentData";
+import type { WorkCategory } from "./types/assignment";
+import { filterWorkItems } from "./utils/filterWorkItems";
 import { isOverdue } from "./utils/workItemSorting";
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [category, setCategory] = useState<WorkCategory>("all");
+  const [client, setClient] = useState("all");
+  const [search, setSearch] = useState("");
   const items = workItems.items;
-  const overdueCount = items.filter((item) =>
+  const filteredItems = useMemo(
+    () =>
+      filterWorkItems(
+        items,
+        { category, client, search },
+        peopleAndClients.people,
+      ),
+    [items, category, client, search],
+  );
+  const overdueCount = filteredItems.filter((item) =>
     isOverdue(item, workItems.today),
   ).length;
-  const blockedCount = items.filter((item) => item.status === "blocked").length;
-  const reviewCount = items.filter(
+  const blockedCount = filteredItems.filter(
+    (item) => item.status === "blocked",
+  ).length;
+  const reviewCount = filteredItems.filter(
     (item) => item.status === "client_review",
   ).length;
+  const filteredClientCount = new Set(
+    filteredItems.map((item) => item.client),
+  ).size;
   const snapshotDate = new Date(`${workItems.today}T00:00:00`).toLocaleDateString(
     "en",
     { month: "short", day: "numeric", year: "numeric" },
@@ -42,6 +61,8 @@ export default function App() {
       <main className="min-h-screen md:ml-64">
         <DashboardHeader
           onMenuClick={() => setSidebarOpen(true)}
+          onSearchChange={setSearch}
+          searchValue={search}
           team={peopleAndClients.people}
         />
 
@@ -63,8 +84,8 @@ export default function App() {
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
               <SummaryCard
                 label="Total jobs"
-                value={items.length}
-                detail={`${peopleAndClients.clients.length} clients · ${peopleAndClients.people.length} team members`}
+                value={filteredItems.length}
+                detail={`${filteredClientCount} clients · ${peopleAndClients.people.length} team members`}
                 tone="slate"
               />
               <SummaryCard
@@ -90,14 +111,24 @@ export default function App() {
 
           <section aria-label="Work filters" className="mt-8">
             <FilterToolbar
-              categories={[...new Set(items.map((item) => item.type))]}
               clients={peopleAndClients.clients.map((client) => client.name)}
+              category={category}
+              client={client}
+              search={search}
+              onCategoryChange={setCategory}
+              onClientChange={setClient}
+              onSearchChange={setSearch}
+              onClear={() => {
+                setCategory("all");
+                setClient("all");
+                setSearch("");
+              }}
             />
           </section>
 
           <section aria-label="Work by status" className="mt-5">
             <KanbanBoard
-              items={items}
+              items={filteredItems}
               people={peopleAndClients.people}
               today={workItems.today}
             />
