@@ -16,9 +16,6 @@ export default function App() {
   const reviewCount = items.filter(
     (item) => item.status === "client_review",
   ).length;
-  const completedCount = items.filter((item) => item.status === "done").length;
-  const completionPercent =
-    items.length === 0 ? 0 : Math.round((completedCount / items.length) * 100);
   const snapshotDate = new Date(`${workItems.today}T00:00:00`).toLocaleDateString(
     "en",
     { month: "short", day: "numeric", year: "numeric" },
@@ -100,8 +97,8 @@ export default function App() {
           <section aria-label="Work by status" className="mt-5">
             <KanbanBoard
               items={items}
-              completionPercent={completionPercent}
-              completedCount={completedCount}
+              people={peopleAndClients.people}
+              today={workItems.today}
             />
           </section>
         </div>
