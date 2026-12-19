@@ -24,14 +24,14 @@ All names, clients and brands in this repo are made up.
 
 ## Run it
 
-No install needed. From this folder:
+From this folder, install dependencies and start the Vite development server:
 
 ```bash
-python3 -m http.server 8000
-# or: npx serve .
+npm install
+npm run dev
 ```
 
-Then open http://localhost:8000. (Opening `index.html` directly won't load the data, because browsers block `fetch` from `file://`.)
+Vite prints the local URL (usually http://localhost:5173). The original assignment data remains in `data/` and can be imported from the React source.
 
 ## The data
 
