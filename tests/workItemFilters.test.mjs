@@ -1,7 +1,11 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { filterWorkItems } from "../src/utils/filterWorkItems.ts";
+import {
+  DEFAULT_WORK_ITEM_FILTERS,
+  filterWorkItems,
+  getEmptyWorkItemsMessage,
+} from "../src/utils/filterWorkItems.ts";
 import { getWorkCategory } from "../src/utils/workCategories.ts";
 
 const workItems = JSON.parse(
@@ -104,5 +108,23 @@ test("search matches title, client, brand, type, and owner name case-insensitive
 });
 
 test("all-work defaults return the complete source dataset", () => {
-  assert.equal(filter().length, 50);
+  assert.equal(
+    filter(DEFAULT_WORK_ITEM_FILTERS).length,
+    workItems.items.length,
+  );
+});
+
+test("empty filter results explain the active criteria and clear action", () => {
+  assert.match(
+    getEmptyWorkItemsMessage({
+      category: "shoots",
+      client: "Northwind Telecom",
+      search: "nonexistent",
+    }),
+    /search “nonexistent” and Shoots category and client “Northwind Telecom”/,
+  );
+  assert.match(
+    getEmptyWorkItemsMessage(DEFAULT_WORK_ITEM_FILTERS),
+    /no work items/i,
+  );
 });

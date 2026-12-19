@@ -8,6 +8,7 @@ interface KanbanColumnProps {
   items: WorkItem[];
   peopleByInitials: ReadonlyMap<string, Person>;
   today: string;
+  hasActiveFilters: boolean;
 }
 
 export function KanbanColumn({
@@ -15,6 +16,7 @@ export function KanbanColumn({
   items,
   peopleByInitials,
   today,
+  hasActiveFilters,
 }: KanbanColumnProps) {
   const { label, description, icon: Icon, color, pill, accent } = column;
   const { isOver, setNodeRef } = useDroppable({ id: column.status });
@@ -56,7 +58,7 @@ export function KanbanColumn({
               <Icon aria-hidden="true" size={16} />
             </span>
             <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
-              Nothing here yet
+              {hasActiveFilters ? "No matching jobs" : "No jobs in this status"}
             </p>
           </div>
         ) : (

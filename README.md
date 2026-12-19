@@ -33,6 +33,17 @@ npm run dev
 
 Vite prints the local URL (usually http://localhost:5173). The original assignment data remains in `data/` and can be imported from the React source.
 
+## Development stress test
+
+In the Vite development server, use **Load 5× test data** to generate 250 deterministic cards in memory from the original 50 jobs. You can also open the app with `?stress=1`. The stress-test banner identifies generated data; **Use assignment data** restores the original dataset. This control is not included in production builds, and work status changes are local to the current page session.
+
+Run the TypeScript checks, production build and test suite with:
+
+```bash
+npm test
+npm run build
+```
+
 ## The data
 
 - `data/work-items.json`: `today` (treat this as the current date) and the 50 `items`. Each has `id`, `title`, `client`, `brand`, `type`, `status` (`todo`, `in_progress`, `client_review`, `blocked`, `done`), `priority` (`low`, `normal`, `high`, `urgent`), `owners` (initials) and `due` (YYYY-MM-DD).

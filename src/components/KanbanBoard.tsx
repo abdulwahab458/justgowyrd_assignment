@@ -27,6 +27,7 @@ interface KanbanBoardProps {
   people: Person[];
   today: string;
   onStatusChange: (itemId: string, status: WorkStatus) => void;
+  hasActiveFilters: boolean;
 }
 
 function isWorkStatus(value: string): value is WorkStatus {
@@ -43,6 +44,7 @@ export function KanbanBoard({
   people,
   today,
   onStatusChange,
+  hasActiveFilters,
 }: KanbanBoardProps) {
   const [activeItemId, setActiveItemId] = useState<string | null>(null);
   const groupedItems: Record<WorkStatus, WorkItem[]> = {
@@ -159,6 +161,7 @@ export function KanbanBoard({
                 key={column.status}
                 peopleByInitials={peopleByInitials}
                 today={today}
+                hasActiveFilters={hasActiveFilters}
               />
             ))}
           </div>
