@@ -1,7 +1,8 @@
-import { CalendarDays, Tag } from "lucide-react";
+import { CalendarDays, CircleAlert, Tag } from "lucide-react";
 import type { Person, WorkItem } from "../types/assignment";
 import { OwnerAvatars } from "./OwnerAvatars";
 import { PriorityBadge } from "./PriorityBadge";
+import { getDaysOverdue, isOverdue } from "../utils/workItemSorting";
 
 interface WorkCardProps {
   item: WorkItem;
@@ -18,7 +19,8 @@ function formatDueDate(value: string): string {
 }
 
 export function WorkCard({ item, peopleByInitials, today }: WorkCardProps) {
-  const overdue = item.status !== "done" && item.due < today;
+  const overdue = isOverdue(item, today);
+  const daysOverdue = getDaysOverdue(item, today);
 
   return (
     <article className="group cursor-default rounded-lg border border-slate-200 bg-white p-3 shadow-sm shadow-slate-900/[0.025] transition duration-150 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md hover:shadow-slate-900/[0.07]">
@@ -52,15 +54,21 @@ export function WorkCard({ item, peopleByInitials, today }: WorkCardProps) {
           peopleByInitials={peopleByInitials}
           workItemId={item.id}
         />
-        <span
-          className={`inline-flex shrink-0 items-center gap-1 text-[9px] font-medium ${
-            overdue ? "text-rose-600" : "text-slate-500"
-          }`}
-          title={overdue ? `Overdue since ${formatDueDate(item.due)}` : `Due ${formatDueDate(item.due)}`}
-        >
-          <CalendarDays aria-hidden="true" size={11} />
-          {formatDueDate(item.due)}
-        </span>
+        <div className="flex min-w-0 flex-col items-end gap-0.5">
+          <span className="inline-flex items-center gap-1 text-[9px] font-medium text-slate-500">
+            <CalendarDays aria-hidden="true" size={11} />
+            Due {formatDueDate(item.due)}
+          </span>
+          {overdue && (
+            <span
+              aria-label={`${daysOverdue} ${daysOverdue === 1 ? "day" : "days"} overdue`}
+              className="inline-flex items-center gap-1 text-[9px] font-semibold text-rose-600"
+            >
+              <CircleAlert aria-hidden="true" size={10} />
+              {daysOverdue} {daysOverdue === 1 ? "day" : "days"} overdue
+            </span>
+          )}
+        </div>
       </div>
     </article>
   );

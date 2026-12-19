@@ -5,12 +5,13 @@ import { KanbanBoard } from "./components/KanbanBoard";
 import { Sidebar } from "./components/Sidebar";
 import { SummaryCard } from "./components/SummaryCard";
 import { peopleAndClients, workItems } from "./data/assignmentData";
+import { isOverdue } from "./utils/workItemSorting";
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const items = workItems.items;
-  const overdueCount = items.filter(
-    (item) => item.status !== "done" && item.due < workItems.today,
+  const overdueCount = items.filter((item) =>
+    isOverdue(item, workItems.today),
   ).length;
   const blockedCount = items.filter((item) => item.status === "blocked").length;
   const reviewCount = items.filter(

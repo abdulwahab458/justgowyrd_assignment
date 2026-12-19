@@ -2,6 +2,7 @@ import { MoveRight } from "lucide-react";
 import type { Person, WorkItem, WorkStatus } from "../types/assignment";
 import { KanbanColumn } from "./KanbanColumn";
 import { KANBAN_COLUMNS } from "./kanbanConfig";
+import { sortWorkItems } from "../utils/workItemSorting";
 
 interface KanbanBoardProps {
   items: WorkItem[];
@@ -91,7 +92,7 @@ export function KanbanBoard({ items, people, today }: KanbanBoardProps) {
           {KANBAN_COLUMNS.map((column) => (
             <KanbanColumn
               column={column}
-              items={groupedItems[column.status]}
+              items={sortWorkItems(groupedItems[column.status], today)}
               key={column.status}
               peopleByInitials={peopleByInitials}
               today={today}
