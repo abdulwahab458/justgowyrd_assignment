@@ -22,24 +22,24 @@ export function KanbanColumn({
   return (
     <section
       aria-label={`${label}: ${items.length} jobs`}
-      className={`min-w-0 overflow-hidden rounded-xl border bg-white shadow-sm shadow-slate-900/[0.02] transition-colors ${
+      className={`min-w-0 overflow-hidden rounded-xl border bg-white shadow-sm shadow-slate-900/[0.02] transition-colors dark:bg-slate-900 ${
         isOver
-          ? "border-blue-400 ring-2 ring-blue-100"
-          : "border-slate-200"
+          ? "border-blue-400 ring-2 ring-blue-100 dark:border-blue-500 dark:ring-blue-950"
+          : "border-slate-200 dark:border-slate-700"
       }`}
       ref={setNodeRef}
     >
       <div className={`h-1 ${accent}`} />
-      <div className="flex h-[60px] items-center justify-between border-b border-slate-100 px-3">
+      <div className="flex h-[60px] items-center justify-between border-b border-slate-100 px-3 dark:border-slate-800">
         <div className="flex min-w-0 items-center gap-2">
           <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${pill}`}>
             <Icon aria-hidden="true" className={color} size={15} strokeWidth={1.9} />
           </span>
           <div className="min-w-0">
-            <h3 className="truncate text-[11px] font-semibold text-slate-700">
+            <h3 className="truncate text-[11px] font-semibold text-slate-700 dark:text-slate-200">
               {label}
             </h3>
-            <p className="mt-0.5 truncate text-[9px] text-slate-400">
+            <p className="mt-0.5 truncate text-[9px] text-slate-400 dark:text-slate-500">
               {description}
             </p>
           </div>
@@ -49,13 +49,13 @@ export function KanbanColumn({
         </span>
       </div>
 
-      <div className="min-h-[280px] bg-slate-50/70 p-2.5">
+      <div className="min-h-[280px] bg-slate-50/70 p-2.5 dark:bg-slate-950/60">
         {items.length === 0 ? (
-          <div className="flex min-h-[150px] flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 bg-white/80 px-4 text-center">
+          <div className="flex min-h-[150px] flex-col items-center justify-center rounded-lg border border-dashed border-slate-200 bg-white/80 px-4 text-center dark:border-slate-700 dark:bg-slate-900/80">
             <span className={`mb-3 flex h-9 w-9 items-center justify-center rounded-full ${pill}`}>
               <Icon aria-hidden="true" size={16} />
             </span>
-            <p className="text-[11px] font-medium text-slate-600">
+            <p className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
               Nothing here yet
             </p>
           </div>

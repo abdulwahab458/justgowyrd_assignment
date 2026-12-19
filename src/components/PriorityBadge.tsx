@@ -9,22 +9,22 @@ const PRIORITY_STYLES: Record<
   low: {
     label: "Low",
     icon: ArrowDown,
-    className: "bg-slate-100 text-slate-500",
+    className: "bg-slate-100 text-slate-500 dark:bg-slate-800 dark:text-slate-300",
   },
   normal: {
     label: "Normal",
     icon: Minus,
-    className: "bg-sky-50 text-sky-700",
+    className: "bg-sky-50 text-sky-700 dark:bg-sky-950/50 dark:text-sky-300",
   },
   high: {
     label: "High",
     icon: ArrowUp,
-    className: "bg-amber-50 text-amber-700",
+    className: "bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300",
   },
   urgent: {
     label: "Urgent",
     icon: ChevronsUp,
-    className: "bg-rose-50 text-rose-700",
+    className: "bg-rose-50 text-rose-700 dark:bg-rose-950/50 dark:text-rose-300",
   },
 };
 

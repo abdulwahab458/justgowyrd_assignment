@@ -9,9 +9,12 @@ import type { WorkCategory, WorkItem, WorkStatus } from "./types/assignment";
 import { filterWorkItems } from "./utils/filterWorkItems";
 import { isOverdue } from "./utils/workItemSorting";
 import { moveWorkItemToStatus } from "./utils/workItemState";
+import { applyTheme, getInitialTheme } from "./utils/theme";
+import type { Theme } from "./utils/theme";
 
 export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [theme, setTheme] = useState<Theme>(getInitialTheme);
   const [category, setCategory] = useState<WorkCategory>("all");
   const [client, setClient] = useState("all");
   const [search, setSearch] = useState("");
@@ -46,9 +49,14 @@ export default function App() {
       moveWorkItemToStatus(currentItems, itemId, status),
     );
   };
+  const handleThemeToggle = () => {
+    const nextTheme = theme === "light" ? "dark" : "light";
+    applyTheme(nextTheme);
+    setTheme(nextTheme);
+  };
 
   return (
-    <div className="min-h-screen bg-[#f7f8fa] text-slate-900">
+    <div className="min-h-screen bg-[#f7f8fa] text-slate-900 transition-colors duration-200 dark:bg-slate-950 dark:text-slate-100">
       <Sidebar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
@@ -58,17 +66,19 @@ export default function App() {
       {sidebarOpen && (
         <button
           aria-label="Close navigation"
-          className="fixed inset-0 z-30 bg-slate-950/30 md:hidden"
+          className="fixed inset-0 z-30 bg-slate-950/30 lg:hidden"
           onClick={() => setSidebarOpen(false)}
           type="button"
         />
       )}
 
-      <main className="min-h-screen md:ml-64">
+      <main className="min-h-screen lg:ml-64">
         <DashboardHeader
           onMenuClick={() => setSidebarOpen(true)}
           onSearchChange={setSearch}
           searchValue={search}
+          theme={theme}
+          onThemeToggle={handleThemeToggle}
           team={peopleAndClients.people}
         />
 
@@ -76,14 +86,14 @@ export default function App() {
           <section aria-label="Work overview">
             <div className="mb-4 flex items-end justify-between gap-4">
               <div>
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                   Work health
                 </h2>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   A quick pulse on your team's production pipeline
                 </p>
               </div>
-              <span className="hidden rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-medium text-slate-500 sm:inline">
+              <span className="hidden rounded-full border border-slate-200 bg-white px-3 py-1.5 text-[10px] font-medium text-slate-500 sm:inline dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
                 Snapshot · {snapshotDate}
               </span>
             </div>

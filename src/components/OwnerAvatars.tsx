@@ -23,7 +23,9 @@ export function OwnerAvatars({
 
   if (assignedPeople.length === 0) {
     return (
-      <span className="text-[9px] italic text-slate-400">Unassigned</span>
+      <span className="text-[9px] italic text-slate-400 dark:text-slate-500">
+        Unassigned
+      </span>
     );
   }
 
@@ -37,7 +39,7 @@ export function OwnerAvatars({
       {assignedPeople.map((person) => (
         <span
           aria-label={`${person.name}, ${person.role}`}
-          className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-slate-100 text-[8px] font-semibold text-slate-700"
+          className="flex h-6 w-6 items-center justify-center rounded-full border-2 border-white bg-slate-100 text-[8px] font-semibold text-slate-700 dark:border-slate-900 dark:bg-slate-700 dark:text-slate-100"
           key={person.initials}
           title={`${person.name} · ${person.role}`}
         >
